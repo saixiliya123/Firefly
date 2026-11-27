@@ -52,7 +52,7 @@ export const siteConfig: SiteConfig = {
 
 	// 站点描述
 	description:
-		"这是我的第一个博客",
+		"克蕾雅大人的博客",
 
 	// 站点关键词
 	keywords: [
