@@ -17,11 +17,14 @@ const homeTextLinksEnable = homeText?.linksEnable !== false;
 ---
 {homeText?.enable && (
     <div class={`banner-home-text-overlay absolute inset-0 z-20 flex items-center justify-center ${!showHomeText ? 'hidden' : ''}`}>
+        <aside class="camera" aria-hidden="true">MNL<br/>1/125<br/>OPEN<br/>3dB</aside>
+        <aside class="rail" aria-hidden="true"><small>BLOG</small><strong>博客</strong><span>{siteConfig.title}</span></aside>
         <div class="w-4/5 lg:w-3/4 text-center mb-0">
             <div class="flex flex-col">
+                <p class="kicker">[ 随笔 / 生活记录 ]</p>
                 {homeText.title && (
                     <div class="banner-title font-bold text-white mb-2 lg:mb-4 leading-tight" style={{ '--banner-title-size': homeText.titleSize || "3rem" }}>
-                        <span class="prism">{homeText.title}</span>
+                        <span class="prism" aria-label={homeText.title}>{Array.from(homeText.title).map((letter, index) => <i aria-hidden="true" style={{color: ["#ff6363","#ffab24","#ffdf32","#62cd65","#13cadd","#48a9ff","#bb57db"][index % 7]}}>{letter}</i>)}</span>
                     </div>
                 )}
                 {homeText.subtitle && (
@@ -104,20 +107,17 @@ const homeTextLinksEnable = homeText?.linksEnable !== false;
 </script>
 
 <style>
-.banner-subtitle { align-self:center; padding:.3rem 1.2rem; border-radius:.35rem; background:#fff; color:#1e2430; font-weight:700; text-shadow:none; }
-.prism {
-  font-size: clamp(3rem, 8vw, 8rem);
-  font-weight: 950;
-  color: transparent;
-  background: repeating-linear-gradient(130deg, transparent 0 4px, #17152577 4px 5px), linear-gradient(100deg,#ff706c,#ffce49,#78d883,#36cff0,#d689fb);
-  background-clip: text;
-  text-shadow: none;
-}
-@media(min-width: 900px) {
-  :global(#navbar[data-is-home="true"] > div:first-of-type) {
-    margin: .55rem auto 0;
-    max-width: min(92vw, 82rem);
-    border-radius: 3rem;
-  }
-}
+.banner-home-text-overlay { font-family: Georgia,"Noto Serif SC","Songti SC","SimSun",serif; }
+.banner-home-text-overlay::before { content:""; position:absolute; inset:7% 1% 2%; pointer-events:none; --edge:#ffffff55; background:linear-gradient(var(--edge),var(--edge)) left top/3rem 1px,linear-gradient(var(--edge),var(--edge)) left top/1px 3rem,linear-gradient(var(--edge),var(--edge)) right bottom/3rem 1px,linear-gradient(var(--edge),var(--edge)) right bottom/1px 3rem; background-repeat:no-repeat; }
+.camera,.rail {position:absolute;color:#eee;}
+.camera {top:8%;left:4%;font:bold 13px/1.4 monospace;}
+.rail {right:5%;top:10%;bottom:25%;display:flex;align-items:center;flex-direction:column;gap:1rem;}
+.rail strong,.rail span {writing-mode:vertical-rl;letter-spacing:.32em;}
+.rail strong {font-size:2.5rem;margin-top:8vh;}
+.rail span,.rail small {font-size:.8rem;font-weight:bold;letter-spacing:.18em;}
+.kicker {color:white;font-weight:800;font-size:clamp(1rem,1.5vw,1.7rem);margin:0 0 1rem;}
+.prism {display:inline-flex;align-items:center;font:900 clamp(4rem,9vw,10rem)/1.08 "Trebuchet MS",Arial,sans-serif;letter-spacing:-.045em;text-shadow:none;}
+.prism i {font-style:normal;background:repeating-linear-gradient(132deg,currentColor 0 3px,transparent 3.4px 4.6px);background-clip:text;-webkit-text-fill-color:transparent;}
+.banner-home-text-overlay .banner-subtitle {align-self:center;padding:.25em 1.3em;border-radius:5px;background:white;color:#17171b;font:800 clamp(.9rem,1.08vw,1.3rem)/1.5 Georgia,"SimSun",serif!important;letter-spacing:.14em;text-shadow:none!important;}
+@media(max-width:760px),(max-height:510px){.rail,.camera{display:none}.kicker{margin-bottom:.4rem}}
 </style>

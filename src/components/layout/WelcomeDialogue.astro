@@ -1,15 +1,15 @@
 ---
 interface Props { name: string; title: string }
 const {name, title} = Astro.props;
-const lines = [`欢迎来到${title}的博客。`, "下滑就能翻到最近的文章。", "找篇喜欢的文章，慢慢读吧。"];
+const lines = [`欸，来客人啦。欢迎来到${title}的博客。`, "下滑就能翻到最近的文章。", "找篇喜欢的文章，慢慢读吧。"];
 ---
 <welcome-dialogue data-lines={JSON.stringify(lines)}>
   <section aria-label="首页对话">
     <b>{name} ✦</b>
     <div class="controls">
-      <button data-action="back">上一句</button>
-      <button data-action="auto" aria-pressed="false">自动</button>
-      <button data-action="hide" aria-expanded="true">收起</button>
+      <button data-action="back" aria-label="上一句">↶ Back</button>
+      <button data-action="auto" aria-pressed="false" aria-label="自动播放">▶ Auto</button>
+      <button data-action="hide" aria-expanded="true" aria-label="切换对话框">× Hide</button>
     </div>
     <div class="body"><p aria-live="polite">{lines[0]}</p><button data-action="next">下一句 ▾</button></div>
   </section>
@@ -43,7 +43,7 @@ class WelcomeDialogue extends HTMLElement {
         case "hide":
           stop();
           body.hidden = !body.hidden;
-          button.textContent = body.hidden ? "展开" : "收起";
+          button.textContent = body.hidden ? "＋ Show" : "× Hide";
           button.setAttribute("aria-expanded", String(!body.hidden));
           auto.disabled = body.hidden;
           break;
@@ -66,4 +66,15 @@ button:hover,button[aria-pressed="true"] { background:#514667; }
 p { font:bold clamp(1rem,2vw,1.65rem)/1.5 serif; }
 .body button { display:block; margin:.4rem 0 0 auto; }
 @media(max-height:550px){welcome-dialogue{bottom:2%}section{padding-top:.7rem}.body button{margin-top:0}}
+@media(min-width:761px) and (min-height:551px){
+  welcome-dialogue {width:min(68vw,1400px);bottom:8%;}
+  section {padding:clamp(2rem,5vh,4rem) 4% 1rem;background:#12151ac9;}
+  .body {min-height:clamp(5rem,12vh,9rem);display:flex;flex-direction:column;justify-content:space-between;}
+  .body[hidden] {display:none;}
+  b {left:3.5%;font:bold 1.35rem/1.4 Georgia,"SimSun",serif;border:2px solid black;border-radius:.65rem;padding:.15rem 1.2rem;}
+  .controls {right:2.5%;}
+  .controls button {min-width:4.5em;font-weight:bold;}
+  p {font:bold clamp(1.2rem,1.65vw,2rem)/1.55 Georgia,"SimSun",serif;letter-spacing:.035em;}
+  .body button {background:transparent;border:0;font-weight:bold;color:#ddd;}
+}
 </style>

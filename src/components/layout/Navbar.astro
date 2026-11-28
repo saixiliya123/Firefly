@@ -159,7 +159,7 @@ const logoVariants = await Promise.all(
         className,
         "overflow-visible! h-18 px-4"
     ]}>
-        <div class="mx-auto h-full w-full max-w-(--page-width) grid grid-cols-[auto_minmax(0,1fr)_auto] items-center">
+        <div class="nav-groups mx-auto h-full w-full max-w-(--page-width) grid grid-cols-[auto_minmax(0,1fr)_auto] items-center">
             <a href={url('/')} class="btn-plain scale-animation rounded-lg h-13 px-3 md:px-5 font-bold active:scale-95">
                 <div class:list={[
                     "flex flex-row items-center text-md",
@@ -462,3 +462,16 @@ if (document.readyState === 'loading') {
         </script>
     )
 }
+
+<style>
+:global(body.is-home #top-row) {width:100%;max-width:none;padding-inline:clamp(.3rem,1vw,1.3rem);}
+:global(body.is-home) .nav-groups {max-width:none;gap:.35rem;}
+:global(body.is-home) .nav-groups > a,
+:global(body.is-home) .nav-groups > div {background:#efefedf5;border-radius:999px;color:#252525;padding:.2rem .55rem;}
+:global(body.is-home) .nav-groups > a {padding:0 .9rem;}
+:global(body.is-home) .nav-groups > div:nth-child(2) {justify-self:center;}
+:global(body.is-home) .nav-groups :global(.btn-plain) {color:#292929;font-family:Georgia,"SimSun",serif;}
+:global(body.is-home) .nav-groups :global(.dropdown-container:first-child > a) {background:#080809;color:white;border-radius:999px;}
+@media(min-width:1250px){:global(body.is-home) .nav-groups {grid-template-columns:1fr auto 1fr;}
+:global(body.is-home) .nav-groups > a {justify-self:start;}}
+</style>
