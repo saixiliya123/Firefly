@@ -63,7 +63,7 @@ b,button { background:#1c2028; color:white; border:1px solid #090a0d; border-rad
 .controls { right:1rem; display:flex; gap:.25rem; }
 button { cursor:pointer; font-size:.85rem; }
 button:hover,button[aria-pressed="true"] { background:#514667; }
-p { font:bold clamp(1rem,2vw,1.65rem)/1.5 serif; }
+p { font:bold clamp(1rem,2vw,1.65rem)/1.5 var(--font-lxgw-wenkai),serif; }
 .body button { display:block; margin:.4rem 0 0 auto; }
 @media(max-height:550px){welcome-dialogue{bottom:2%}section{padding-top:.7rem}.body button{margin-top:0}}
 @media(min-width:761px) and (min-height:551px){
@@ -71,10 +71,10 @@ p { font:bold clamp(1rem,2vw,1.65rem)/1.5 serif; }
   section {padding:clamp(2rem,5vh,4rem) 4% 1rem;background:#12151ac9;}
   .body {min-height:clamp(5rem,12vh,9rem);display:flex;flex-direction:column;justify-content:space-between;}
   .body[hidden] {display:none;}
-  b {left:3.5%;font:bold 1.35rem/1.4 Georgia,"SimSun",serif;border:2px solid black;border-radius:.65rem;padding:.15rem 1.2rem;}
+  b {left:3.5%;font:bold 1.35rem/1.4 var(--font-lxgw-wenkai),serif;border:2px solid black;border-radius:.65rem;padding:.15rem 1.2rem;}
   .controls {right:2.5%;}
   .controls button {min-width:4.5em;font-weight:bold;}
-  p {font:bold clamp(1.2rem,1.65vw,2rem)/1.55 Georgia,"SimSun",serif;letter-spacing:.035em;}
+  p {font:bold clamp(1.2rem,1.65vw,2rem)/1.55 var(--font-lxgw-wenkai),serif;letter-spacing:.035em;}
   .body button {background:transparent;border:0;font-weight:bold;color:#ddd;}
 }
 </style>

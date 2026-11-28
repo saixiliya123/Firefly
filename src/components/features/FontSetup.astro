@@ -18,6 +18,8 @@ const allCssVars = fontConfig.enable
 	? collectUsedFontCssVars(fontConfig)
 	: new Set<string>();
 
+const useWenKai = allCssVars.delete("--font-lxgw-wenkai");
+
 // 统一解析 selected 为数组（用于后续 body font-family 和 preload 判断）
 const selectedIds: string[] =
 	fontConfig.enable && fontConfig.selected
@@ -60,6 +62,7 @@ const codeFontFamily = codeFontVar
 	: MONO_FONT_STACK;
 ---
 
+{useWenKai && <link rel="stylesheet" href="https://fontsapi.zeoseven.com/292/main/result.css" />}
 <!-- Astro Font API: 自动下载、缓存并生成优化的 @font-face -->
 {Array.from(allCssVars).map((cssVar) => (
   <Font
@@ -73,6 +76,7 @@ const codeFontFamily = codeFontVar
 <style
   set:html={`
   :root {
+    --font-lxgw-wenkai: "LXGW WenKai";
     --font-code: ${codeFontFamily};
     ${bannerTitleFontVar ? `--font-banner-title: var(${bannerTitleFontVar}, inherit);` : ""}
     ${bannerSubtitleFontVar ? `--font-banner-subtitle: var(${bannerSubtitleFontVar}, inherit);` : ""}

@@ -107,7 +107,7 @@ const homeTextLinksEnable = homeText?.linksEnable !== false;
 </script>
 
 <style>
-.banner-home-text-overlay { font-family: Georgia,"Noto Serif SC","Songti SC","SimSun",serif; }
+.banner-home-text-overlay { font-family: inherit; }
 .banner-home-text-overlay::before { content:""; position:absolute; inset:7% 1% 2%; pointer-events:none; --edge:#ffffff55; background:linear-gradient(var(--edge),var(--edge)) left top/3rem 1px,linear-gradient(var(--edge),var(--edge)) left top/1px 3rem,linear-gradient(var(--edge),var(--edge)) right bottom/3rem 1px,linear-gradient(var(--edge),var(--edge)) right bottom/1px 3rem; background-repeat:no-repeat; }
 .camera,.rail {position:absolute;color:#eee;}
 .camera {top:8%;left:4%;font:bold 13px/1.4 monospace;}
@@ -116,8 +116,8 @@ const homeTextLinksEnable = homeText?.linksEnable !== false;
 .rail strong {font-size:2.5rem;margin-top:8vh;}
 .rail span,.rail small {font-size:.8rem;font-weight:bold;letter-spacing:.18em;}
 .kicker {color:white;font-weight:800;font-size:clamp(1rem,1.5vw,1.7rem);margin:0 0 1rem;}
-.prism {display:inline-flex;align-items:center;font:900 clamp(4rem,9vw,10rem)/1.08 "Trebuchet MS",Arial,sans-serif;letter-spacing:-.045em;text-shadow:none;}
+.prism {display:inline-flex;align-items:center;font:900 clamp(4rem,9vw,10rem)/1.08 var(--font-lxgw-wenkai),sans-serif;letter-spacing:-.045em;text-shadow:none;}
 .prism i {font-style:normal;background:repeating-linear-gradient(132deg,currentColor 0 3px,transparent 3.4px 4.6px);background-clip:text;-webkit-text-fill-color:transparent;}
-.banner-home-text-overlay .banner-subtitle {align-self:center;padding:.25em 1.3em;border-radius:5px;background:white;color:#17171b;font:800 clamp(.9rem,1.08vw,1.3rem)/1.5 Georgia,"SimSun",serif!important;letter-spacing:.14em;text-shadow:none!important;}
+.banner-home-text-overlay .banner-subtitle {align-self:center;padding:.25em 1.3em;border-radius:5px;background:white;color:#17171b;font:800 clamp(.9rem,1.08vw,1.3rem)/1.5 var(--font-lxgw-wenkai),serif!important;letter-spacing:.14em;text-shadow:none!important;}
 @media(max-width:760px),(max-height:510px){.rail,.camera{display:none}.kicker{margin-bottom:.4rem}}
 </style>
