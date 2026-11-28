@@ -1,3 +1,4 @@
+import { uiText } from "../utils/site-config-utils";
 import type { GalleryConfig } from "@/types/galleryConfig";
 
 // 相册配置
@@ -17,11 +18,11 @@ export const galleryConfig: GalleryConfig = {
 		// 每添加一个数组项就相当于添加了一个相册，记得在 public/gallery/ 目录下创建对应的子目录并放入图片
 		{
 			id: "keleiya-2026",
-			name: "浮光拾影集",
-			description: "收着喜欢的插画，也许是某个角色回头的一瞬，也许是傍晚窗边的那束光。看见时舍不得划过，就放在这里。",
-			location: "插画",
+			name: uiText("浮光拾影集", "Glimpses of Light"),
+			description: uiText("收着喜欢的插画，也许是某个角色回头的一瞬，也许是傍晚窗边的那束光。看见时舍不得划过，就放在这里。", "A collection of illustrations I love. A character glancing back, or a little evening light by the window — the moments I pause for belong here."),
+			location: uiText("插画", "Illustrations"),
 			date: "2026-01-01",
-			tags: ["插画","浮光拾影集"],
+			tags: [uiText("插画", "Illustrations"),uiText("浮光拾影集", "Glimpses of Light")],
 		},
 		// {
 		// 	id: "encrypted-test",

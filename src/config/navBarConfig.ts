@@ -1,3 +1,4 @@
+import { uiText } from "../utils/site-config-utils";
 import {
 	type NavBarConfig,
 	type NavBarLink,
@@ -18,7 +19,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 
 	// 文章及其子菜单
 	links.push({
-		name: "文章",
+		name: uiText("文章", "Posts"),
 		url: "#",
 		icon: "material-symbols:article",
 		children: [
@@ -38,7 +39,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 
 	//社交及其子菜单
 	links.push({
-		name: "社交",
+		name: uiText("社交", "Community"),
 		url: "#",
 		icon: "material-symbols:group",
 		children: [
@@ -52,7 +53,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 
 	// 我的及其子菜单
 	links.push({
-		name: "我的",
+		name: uiText("我的", "Collections"),
 		url: "#",
 		icon: "material-symbols:person",
 		children: [
@@ -84,7 +85,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 
 	// 关于及其子菜单
 	links.push({
-		name: "关于",
+		name: uiText("关于", "About"),
 		url: "#",
 		icon: "material-symbols:info",
 		children: [
@@ -98,7 +99,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 
 	// 自定义导航栏链接
 	links.push({
-		name: "链接",
+		name: uiText("链接", "Links"),
 		url: "#",
 		icon: "material-symbols:link",
 		// 子菜单
@@ -116,7 +117,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 				icon: "fa7-brands:gitee",
 			},
 			{
-				name: "Firefly文档",
+				name: uiText("Firefly文档", "Firefly Docs"),
 				url: "https://docs-firefly.cuteleaf.cn",
 				external: true,
 				icon: "material-symbols:docs",
@@ -146,74 +147,74 @@ export const navBarSearchConfig: NavBarSearchConfig = {
 // ============================================================================
 export const LinkPresets: Record<string, NavBarLink> = {
 	Home: {
-		name: "主页",
+		name: uiText("主页", "Home"),
 		url: "/",
 		icon: "material-symbols:home",
 	},
 	Archive: {
-		name: "归档",
+		name: uiText("归档", "Archive"),
 		url: "/archive/",
 		icon: "material-symbols:archive",
 	},
 	Categories: {
-		name: "分类",
+		name: uiText("分类", "Categories"),
 		url: "/categories/",
 		icon: "material-symbols:folder-open-rounded",
 	},
 	Tags: {
-		name: "标签",
+		name: uiText("标签", "Tags"),
 		url: "/tags/",
 		icon: "material-symbols:tag-rounded",
 	},
 	Series: {
-		name: "系列",
+		name: uiText("系列", "Series"),
 		url: "/series/",
 		icon: "material-symbols:layers",
 	},
 	Friends: {
-		name: "友链",
+		name: uiText("友链", "Friends"),
 		url: "/friends/",
 		icon: "material-symbols:link-2-rounded",
 		pageKey: "friends",
 	},
 	Guestbook: {
-		name: "留言",
+		name: uiText("留言", "Guestbook"),
 		url: "/guestbook/",
 		icon: "material-symbols:chat",
 		pageKey: "guestbook",
 	},
 	Dynamic: {
-		name: "动态",
+		name: uiText("动态", "Updates"),
 		url: "/dynamic/",
 		icon: "material-symbols:forum-rounded",
 		pageKey: "dynamic",
 	},
 	Projects: {
-		name: "项目",
+		name: uiText("项目", "Projects"),
 		url: "/projects/",
 		icon: "material-symbols:rocket-launch",
 		pageKey: "projects",
 	},
 	Gallery: {
-		name: "相册",
+		name: uiText("相册", "Gallery"),
 		url: "/gallery/",
 		icon: "material-symbols:photo-library",
 		pageKey: "gallery",
 	},
 	Booknav: {
-		name: "书签导航",
+		name: uiText("书签导航", "Bookmarks"),
 		url: "/booknav/",
 		icon: "material-symbols:bookmarks",
 		pageKey: "booknav",
 	},
 	Bilibili: {
-		name: "哔哩哔哩",
+		name: uiText("哔哩哔哩", "Bilibili"),
 		url: "/bilibili/",
 		icon: "fa7-brands:bilibili",
 		pageKey: "bilibili",
 	},
 	Bangumi: {
-		name: "番组计划",
+		name: uiText("番组计划", "Bangumi"),
 		url: "/bangumi/",
 		icon: "material-symbols:movie",
 		pageKey: "bangumi",
@@ -231,13 +232,13 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		pageKey: "mal",
 	},
 	Sponsor: {
-		name: "打赏",
+		name: uiText("打赏", "Support"),
 		url: "/sponsor/",
 		icon: "material-symbols:favorite",
 		pageKey: "sponsor",
 	},
 	About: {
-		name: "关于我",
+		name: uiText("关于我", "About me"),
 		url: "/about/",
 		icon: "material-symbols:person",
 	},

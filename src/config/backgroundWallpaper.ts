@@ -1,3 +1,4 @@
+import { uiText } from "../utils/site-config-utils";
 import type { BackgroundWallpaperConfig } from "@/types/backgroundWallpaper";
 
 const homeWallpaper = "https://imghub.keleiya.cc.cd/file/1795844464901_home1.webp";
@@ -61,7 +62,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 			// 主页横幅主标题字体大小
 			titleSize: "4.5rem",
 			// 主页横幅副标题
-			subtitle: ["克蕾雅喵的博客"],
+			subtitle: [uiText("克蕾雅喵的博客", "Claire’s Blog")],
 			// 主页横幅副标题字体大小
 			subtitleSize: "1.5rem",
 			typewriter: {

@@ -69,3 +69,8 @@ export function getOgLocale(lang: string): string {
 			return "en_US";
 	}
 }
+
+/** Select custom UI copy for the current language build. */
+export function uiText(zh: string, en: string): string {
+	return resolveSiteLang("zh_CN") === "en" ? en : zh;
+}

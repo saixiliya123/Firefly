@@ -18,10 +18,10 @@ const homeTextLinksEnable = homeText?.linksEnable !== false;
 {homeText?.enable && (
     <div class={`banner-home-text-overlay absolute inset-0 z-20 flex items-center justify-center ${!showHomeText ? 'hidden' : ''}`}>
         <aside class="camera" aria-hidden="true">MNL<br/>1/125<br/>OPEN<br/>3dB</aside>
-        <aside class="rail" aria-hidden="true"><small>BLOG</small><strong>博客</strong><span>{siteConfig.title}</span></aside>
+        <aside class="rail" aria-hidden="true"><small>BLOG</small><strong>{siteConfig.lang === "en" ? "Blog" : "博客"}</strong><span>{siteConfig.title}</span></aside>
         <div class="w-4/5 lg:w-3/4 text-center mb-0">
             <div class="flex flex-col">
-                <p class="kicker">[ 随笔 / 生活记录 ]</p>
+                <p class="kicker">{siteConfig.lang === "en" ? "[ Notes / Everyday life ]" : "[ 随笔 / 生活记录 ]"}</p>
                 {homeText.title && (
                     <div class="banner-title font-bold text-white mb-2 lg:mb-4 leading-tight" style={{ '--banner-title-size': homeText.titleSize || "3rem" }}>
                         <span class="prism" aria-label={homeText.title}>{Array.from(homeText.title).map((letter, index) => <i aria-hidden="true" style={{color: ["#ff6363","#ffab24","#ffdf32","#62cd65","#13cadd","#48a9ff","#bb57db"][index % 7]}}>{letter}</i>)}</span>

@@ -1,3 +1,4 @@
+import { uiText } from "../utils/site-config-utils";
 import type { AnnouncementConfig } from "../types/announcementConfig";
 
 export const announcementConfig: AnnouncementConfig = {
@@ -5,7 +6,7 @@ export const announcementConfig: AnnouncementConfig = {
 	title: "",
 
 	// 公告内容
-	content: "欢迎来到我的博客！",
+	content: uiText("欢迎来到我的博客！", "Welcome to my blog!"),
 
 	// 是否允许用户关闭公告
 	closable: true,
@@ -14,7 +15,7 @@ export const announcementConfig: AnnouncementConfig = {
 		// 启用链接
 		enable: true,
 		// 链接文本
-		text: "了解更多",
+		text: uiText("了解更多", "Learn more"),
 		// 链接 URL
 		url: "/about/",
 		// 内部链接

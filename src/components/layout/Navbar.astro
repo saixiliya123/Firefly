@@ -201,6 +201,9 @@ const logoVariants = await Promise.all(
             </div>
             <div class="flex col-start-3 justify-self-end">
                 <!--<SearchPanel client:load>-->
+                <button type="button" data-language-switch class="btn-plain rounded-lg w-11 h-11" title={siteConfig.lang === "en" ? "切换到中文" : "Switch to English"} aria-label={siteConfig.lang === "en" ? "切换到中文" : "Switch to English"}>
+                    <Icon name="material-symbols:language" class="text-[1.35rem]" aria-hidden="true" />
+                </button>
                 <Search
                     client:load
                 />
@@ -243,6 +246,14 @@ const logoVariants = await Promise.all(
 </div>
 
 <script>
+document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest("[data-language-switch]")) return;
+    const target = new URL(location.href);
+    target.pathname = /^\/en(?:\/|$)/.test(target.pathname)
+        ? target.pathname.replace(/^\/en(?:\/|$)/, "/")
+        : "/en" + target.pathname;
+    location.assign(target.href);
+});
 function loadButtonScript() {
     let settingBtn = document.getElementById("display-settings-switch");
     if (settingBtn) {

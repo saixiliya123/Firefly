@@ -1,17 +1,19 @@
 ---
+import { siteConfig } from "@/config";
+const english = siteConfig.lang === "en";
 interface Props { name: string; title: string }
 const {name, title} = Astro.props;
-const lines = [`欸，来客人啦。欢迎来到${title}的博客。`, "下滑就能翻到最近的文章。", "找篇喜欢的文章，慢慢读吧。"];
+const lines = english ? ["Oh, a visitor! Welcome to Claire’s blog.", "Scroll down to browse the latest posts.", "Find something you like and stay a while."] : [`欸，来客人啦。欢迎来到${title}的博客。`, "下滑就能翻到最近的文章。", "找篇喜欢的文章，慢慢读吧。"];
 ---
 <welcome-dialogue data-lines={JSON.stringify(lines)}>
-  <section aria-label="首页对话">
+  <section aria-label={english ? "Welcome dialogue" : "首页对话"}>
     <b>{name} ✦</b>
     <div class="controls">
-      <button data-action="back" aria-label="上一句">↶ Back</button>
-      <button data-action="auto" aria-pressed="false" aria-label="自动播放">▶ Auto</button>
-      <button data-action="hide" aria-expanded="true" aria-label="切换对话框">× Hide</button>
+      <button data-action="back" aria-label={english ? "Previous line" : "上一句"}>↶ Back</button>
+      <button data-action="auto" aria-pressed="false" aria-label={english ? "Auto-play" : "自动播放"}>▶ Auto</button>
+      <button data-action="hide" aria-expanded="true" aria-label={english ? "Toggle dialogue" : "切换对话框"}>× Hide</button>
     </div>
-    <div class="body"><p aria-live="polite">{lines[0]}</p><button data-action="next">下一句 ▾</button></div>
+    <div class="body"><p aria-live="polite">{lines[0]}</p><button data-action="next">{english ? "Next" : "下一句"} ▾</button></div>
   </section>
 </welcome-dialogue>
 <script>
