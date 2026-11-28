@@ -1,7 +1,8 @@
 ---
+import WelcomeDialogue from "./WelcomeDialogue.astro";
 import { Icon } from "astro-icon/components";
 import TypewriterText from "@/components/features/TypewriterText.astro";
-import { backgroundWallpaper } from "@/config";
+import { siteConfig, backgroundWallpaper } from "@/config";
 import { encodeMailto, MAILTO_ONCLICK_SCRIPT } from "@/utils/email-utils";
 
 interface Props {
@@ -20,7 +21,7 @@ const homeTextLinksEnable = homeText?.linksEnable !== false;
             <div class="flex flex-col">
                 {homeText.title && (
                     <div class="banner-title font-bold text-white mb-2 lg:mb-4 leading-tight" style={{ '--banner-title-size': homeText.titleSize || "3rem" }}>
-                        {homeText.title}
+                        <span class="prism">{homeText.title}</span>
                     </div>
                 )}
                 {homeText.subtitle && (
@@ -69,6 +70,7 @@ const homeTextLinksEnable = homeText?.linksEnable !== false;
                 )}
             </div>
         </div>
+        <WelcomeDialogue name={siteConfig.subtitle || siteConfig.title} title={siteConfig.title} />
     </div>
 )}
 
@@ -100,3 +102,22 @@ const homeTextLinksEnable = homeText?.linksEnable !== false;
     // Run on initial load
     setRandomSubtitle();
 </script>
+
+<style>
+.banner-subtitle { align-self:center; padding:.3rem 1.2rem; border-radius:.35rem; background:#fff; color:#1e2430; font-weight:700; text-shadow:none; }
+.prism {
+  font-size: clamp(3rem, 8vw, 8rem);
+  font-weight: 950;
+  color: transparent;
+  background: repeating-linear-gradient(130deg, transparent 0 4px, #17152577 4px 5px), linear-gradient(100deg,#ff706c,#ffce49,#78d883,#36cff0,#d689fb);
+  background-clip: text;
+  text-shadow: none;
+}
+@media(min-width: 900px) {
+  :global(#navbar[data-is-home="true"] > div:first-of-type) {
+    margin: .55rem auto 0;
+    max-width: min(92vw, 82rem);
+    border-radius: 3rem;
+  }
+}
+</style>

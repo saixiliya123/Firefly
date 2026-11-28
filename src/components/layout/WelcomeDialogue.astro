@@ -1,0 +1,69 @@
+---
+interface Props { name: string; title: string }
+const {name, title} = Astro.props;
+const lines = [`欢迎来到${title}的博客。`, "下滑就能翻到最近的文章。", "找篇喜欢的文章，慢慢读吧。"];
+---
+<welcome-dialogue data-lines={JSON.stringify(lines)}>
+  <section aria-label="首页对话">
+    <b>{name} ✦</b>
+    <div class="controls">
+      <button data-action="back">上一句</button>
+      <button data-action="auto" aria-pressed="false">自动</button>
+      <button data-action="hide" aria-expanded="true">收起</button>
+    </div>
+    <div class="body"><p aria-live="polite">{lines[0]}</p><button data-action="next">下一句 ▾</button></div>
+  </section>
+</welcome-dialogue>
+<script>
+class WelcomeDialogue extends HTMLElement {
+  connectedCallback() {
+    const lines: string[] = JSON.parse(this.dataset.lines || "[]");
+    const message = this.querySelector("p")!;
+    const body = this.querySelector<HTMLElement>(".body")!;
+    const auto = this.querySelector<HTMLButtonElement>('[data-action="auto"]')!;
+    let index = 0;
+    const step = (offset: number) => {
+      index = (index + offset + lines.length) % lines.length;
+      message.textContent = lines[index];
+    };
+    const stop = () => {
+      clearInterval(this.timer);
+      this.timer = undefined;
+      auto.setAttribute("aria-pressed", "false");
+    };
+    this.onclick = (event) => {
+      const button = (event.target as Element).closest("button");
+      switch (button?.dataset.action) {
+        case "next": step(1); break;
+        case "back": step(-1); break;
+        case "auto":
+          if (this.timer) stop();
+          else { this.timer = window.setInterval(() => step(1), 4000); auto.setAttribute("aria-pressed", "true"); }
+          break;
+        case "hide":
+          stop();
+          body.hidden = !body.hidden;
+          button.textContent = body.hidden ? "展开" : "收起";
+          button.setAttribute("aria-expanded", String(!body.hidden));
+          auto.disabled = body.hidden;
+          break;
+      }
+    };
+  }
+  timer?: number;
+  disconnectedCallback() { clearInterval(this.timer); this.timer = undefined; }
+}
+if (!customElements.get("welcome-dialogue")) customElements.define("welcome-dialogue", WelcomeDialogue);
+</script>
+<style>
+welcome-dialogue { position:absolute; bottom:7%; left:50%; transform:translateX(-50%); width:min(86%,76rem); pointer-events:auto; color:white; text-align:left; }
+section { position:relative; padding:1.5rem clamp(1rem,3vw,3rem) .8rem; border:2px solid #111; border-radius:1rem; background:#151820df; box-shadow:0 4px #08090d; }
+b,.controls { position:absolute; top:0; transform:translateY(-60%); }
+b,button { background:#1c2028; color:white; border:1px solid #090a0d; border-radius:2rem; padding:.18rem .7rem; }
+.controls { right:1rem; display:flex; gap:.25rem; }
+button { cursor:pointer; font-size:.85rem; }
+button:hover,button[aria-pressed="true"] { background:#514667; }
+p { font:bold clamp(1rem,2vw,1.65rem)/1.5 serif; }
+.body button { display:block; margin:.4rem 0 0 auto; }
+@media(max-height:550px){welcome-dialogue{bottom:2%}section{padding-top:.7rem}.body button{margin-top:0}}
+</style>
