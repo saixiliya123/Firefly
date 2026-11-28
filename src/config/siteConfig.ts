@@ -112,8 +112,8 @@ export const siteConfig: SiteConfig = {
 		// 使用 Astro 图标库时不需要设置 valueDark，图标会自动跟随主题亮暗色切换
 		logo: {
 			type: "image",
-			value: "/favicon/keleiya-152376607.png",
-			valueDark: "/favicon/keleiya-152376607.png",
+			value: "/favicon/keleiya-transparent.png",
+			valueDark: "/favicon/keleiya-transparent.png",
 			alt: "克蕾雅喵",
 		},
 		// 导航栏标题
