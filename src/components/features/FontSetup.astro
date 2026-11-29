@@ -62,7 +62,10 @@ const codeFontFamily = codeFontVar
 	: MONO_FONT_STACK;
 ---
 
-{useWenKai && <link rel="stylesheet" href="https://fontsapi.zeoseven.com/292/main/result.css" />}
+{useWenKai && <>
+  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/292/main/result.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fontsapi.zeoseven.com/292/main/result.css" /></noscript>
+</>}
 <!-- Astro Font API: 自动下载、缓存并生成优化的 @font-face -->
 {Array.from(allCssVars).map((cssVar) => (
   <Font

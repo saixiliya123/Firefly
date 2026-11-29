@@ -1,7 +1,7 @@
 import { uiText } from "../utils/site-config-utils";
 import type { BackgroundWallpaperConfig } from "@/types/backgroundWallpaper";
 
-const homeWallpaper = "https://imghub.keleiya.cc.cd/file/1795844464901_home1.webp";
+const homeWallpaper = "/home-wallpaper.webp";
 
 export const backgroundWallpaper: BackgroundWallpaperConfig = {
 	// 壁纸模式："banner" 横幅壁纸，"fullscreen" 全屏壁纸，"overlay" 覆盖透明，"none" 纯色背景无壁纸
@@ -40,7 +40,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 	 */
 	src: {
 		desktop: homeWallpaper,
-		mobile: homeWallpaper,
+		mobile: "/home-wallpaper-mobile.webp",
 		// 背景视频播放地址
 		// 支持单个视频路径（字符串）或多个视频循环（数组，参考上面壁纸配置）
 		// 支持远程视频URL，本地视频请放在 public/assets/videos/ 目录下

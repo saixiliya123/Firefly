@@ -91,7 +91,7 @@ export const siteConfig: SiteConfig = {
 	favicon: [
 		{
 			// 图标文件路径
-			src: "/favicon/keleiya-152376607.png",
+			src: "/favicon/keleiya-icon-64.png",
 			// 可选，指定主题 'light' | 'dark'
 			// theme: "light",
 			// 可选，图标大小
@@ -112,8 +112,8 @@ export const siteConfig: SiteConfig = {
 		// 使用 Astro 图标库时不需要设置 valueDark，图标会自动跟随主题亮暗色切换
 		logo: {
 			type: "image",
-			value: "/favicon/keleiya-transparent.png",
-			valueDark: "/favicon/keleiya-transparent.png",
+			value: "/favicon/keleiya-nav-96.webp",
+			valueDark: "/favicon/keleiya-nav-96.webp",
 			alt: "克蕾雅喵",
 		},
 		// 导航栏标题

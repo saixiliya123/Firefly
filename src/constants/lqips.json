@@ -19,5 +19,8 @@
   "public:assets/images/ad/ad1.webp": "a1b8b68a8e918c8f93",
   "src:content/projects/images/firefly.avif": "b5b0b3bcb6bbe0e0df",
   "src:content/posts/images/cover1.png": "9c7da8946a84987a8f",
-  "src:content/dynamic/yuanshen1.png": "392f38312b2d3a3536"
+  "src:content/dynamic/yuanshen1.png": "392f38312b2d3a3536",
+  "public:home-wallpaper.webp": "6778988599b4788698",
+  "public:home-wallpaper-mobile.webp": "6778988599b4788698",
+  "src:content/posts/images/preview.jpg": "9c8784917b7abfafaa"
 }
