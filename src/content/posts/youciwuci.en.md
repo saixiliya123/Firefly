@@ -10,4 +10,4 @@ lang: en
 draft: false
 ---
 
-<iframe width="100%" height="auto" src="https://www.youtube.com/embed/5gIf0_xpFPI?si=N1WTorLKL0uwLsU_" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+<iframe width="100%" style="display: block; aspect-ratio: 1084 / 1080; border: 0;" src="https://imghub.keleiya.cc.cd/file/1795947499419_幸福五小只.mp4" title="Girls Band Cry" allowfullscreen></iframe>
