@@ -60,19 +60,21 @@ type ContentCollection<T> = CollectionConfig<
 	ReturnType<typeof glob>
 >;
 
-const postsBase = "./src/content/posts";
-const postPatterns = ["**/*.{md,mdx}"];
-if (process.env.PUBLIC_SITE_LANG === "en") {
-	// A translated sibling supplies the same slug. Other posts use their original.
-	for (const translation of globSync("**/*.en.{md,mdx}", { cwd: postsBase })) {
-		postPatterns.push("!" + translation.replaceAll("\\", "/").replace(/\.en\.(mdx?)$/, ".$1"));
+function localizedPatterns(base: string, extensions: string): string[] {
+	const patterns = [`**/*.${extensions}`];
+	const translations = `**/*.en.${extensions}`;
+	if (process.env.PUBLIC_SITE_LANG !== "en") return [...patterns, "!" + translations];
+	for (const file of globSync(translations, { cwd: base })) {
+		const original = file.replaceAll("\\", "/").replace(/\.en\.(mdx?)$/, ".$1");
+		patterns.push("!" + original);
 	}
-} else {
-	postPatterns.push("!**/*.en.{md,mdx}");
+	return patterns;
 }
 
+const postsBase = "./src/content/posts";
+const dynamicBase = "./src/content/dynamic";
 const postsCollection: ContentCollection<PostData> = defineCollection({
-	loader: glob({ pattern: postPatterns, base: postsBase }),
+	loader: glob({ pattern: localizedPatterns(postsBase, "{md,mdx}"), base: postsBase }),
 	schema: z.object({
 		title: z.string(),
 		published: z.date(),
@@ -109,7 +111,7 @@ const specCollection: ContentCollection<Record<string, never>> =
 	});
 
 const dynamicCollection: ContentCollection<DynamicData> = defineCollection({
-	loader: glob({ pattern: "**/*.md", base: "./src/content/dynamic" }),
+	loader: glob({ pattern: localizedPatterns(dynamicBase, "md"), base: dynamicBase }),
 	schema: z.object({
 		published: z.date(),
 		pinned: z.boolean().optional().default(false),
