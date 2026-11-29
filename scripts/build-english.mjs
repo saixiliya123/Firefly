@@ -2,6 +2,10 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, cpSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
+import { bilingualEnabled } from "../src/config/languageConfig.ts";
+
+if (!bilingualEnabled) process.exit(0);
+
 const staging = mkdtempSync(".english-build-");
 const output = join(staging, "site");
 const env = { ...process.env, PUBLIC_SITE_LANG: "en" };

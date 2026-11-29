@@ -20,6 +20,7 @@ import { getFallbackFormat, getImageFormats } from "@/utils/image-utils";
 import { isHomePage } from "@/utils/layout-utils";
 import { resolveNavMenuLinks } from "@/utils/nav-menu-utils";
 import { url } from "@/utils/url-utils";
+import { bilingualEnabled } from "@/config/languageConfig";
 import DropdownMenu from "./DropdownMenu.astro";
 
 const className = Astro.props.class;
@@ -201,9 +202,9 @@ const logoVariants = await Promise.all(
             </div>
             <div class="flex col-start-3 justify-self-end">
                 <!--<SearchPanel client:load>-->
-                <button type="button" data-language-switch class="btn-plain rounded-lg w-11 h-11" title={siteConfig.lang === "en" ? "切换到中文" : "Switch to English"} aria-label={siteConfig.lang === "en" ? "切换到中文" : "Switch to English"}>
+                {bilingualEnabled && <button type="button" data-language-switch class="btn-plain rounded-lg w-11 h-11" title={siteConfig.lang === "en" ? "切换到中文" : "Switch to English"} aria-label={siteConfig.lang === "en" ? "切换到中文" : "Switch to English"}>
                     <Icon name="material-symbols:language" class="text-[1.35rem]" aria-hidden="true" />
-                </button>
+                </button>}
                 <Search
                     client:load
                 />
