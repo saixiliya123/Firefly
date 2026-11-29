@@ -633,3 +633,60 @@ const wallpaperPosition = state.isFullscreenMode
     <div id="banner-dim-container" class="hidden"></div>
 </>
 )}
+
+<style is:global>
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	html[data-wallpaper-mode="fullscreen"][data-fullscreen-layout="hero"] body.is-home #banner-images-container {
+		width: calc(100% + 20px);
+		height: calc(100% + 20px);
+		left: -10px;
+		top: -10px;
+		translate: var(--hero-pointer-x, 0px) var(--hero-pointer-y, 0px);
+		transition: translate 180ms ease-out;
+	}
+}
+</style>
+
+<script>
+const pointerMotion = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+const heroImageSelector = 'html[data-wallpaper-mode="fullscreen"][data-fullscreen-layout="hero"] body.is-home #banner-images-container';
+let frame = 0;
+let x = 0;
+let y = 0;
+let activeLayer: HTMLElement | null = null;
+
+function centerWallpaper() {
+	cancelAnimationFrame(frame);
+	frame = 0;
+	activeLayer?.style.removeProperty("--hero-pointer-x");
+	activeLayer?.style.removeProperty("--hero-pointer-y");
+	activeLayer = null;
+}
+
+function moveWallpaper(event: PointerEvent) {
+	if (event.pointerType !== "mouse" || !pointerMotion.matches || window.scrollY >= innerHeight) {
+		if (activeLayer || frame) centerWallpaper();
+		return;
+	}
+	x = event.clientX;
+	y = event.clientY;
+	if (frame) return;
+	frame = requestAnimationFrame(() => {
+		frame = 0;
+		const layer = document.querySelector<HTMLElement>(heroImageSelector);
+		if (!layer) return centerWallpaper();
+		activeLayer = layer;
+		layer.style.setProperty("--hero-pointer-x", (1 - 2 * x / innerWidth) * 8 + "px");
+		layer.style.setProperty("--hero-pointer-y", (1 - 2 * y / innerHeight) * 8 + "px");
+	});
+}
+
+document.addEventListener("pointermove", moveWallpaper, { passive: true });
+document.documentElement.addEventListener("pointerleave", centerWallpaper);
+window.addEventListener("blur", centerWallpaper);
+window.addEventListener("scroll", () => {
+	if (activeLayer && window.scrollY >= innerHeight) centerWallpaper();
+}, { passive: true });
+pointerMotion.addEventListener("change", centerWallpaper);
+document.addEventListener("swup:page:view", centerWallpaper);
+</script>
