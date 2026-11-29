@@ -8,4 +8,4 @@ category: 喵喵喵
 draft: false
 ---
 
-<iframe width="100%" height="468" src="https://www.bilibili.com/video/BV1oHNc6yEYy/?spm_id_from=333.1387.favlist.content.click" title="少女乐队的呐喊" frameborder="0" allowfullscreen></iframe>
+<iframe width="100%" height="468" src="https://imghub.keleiya.cc.cd/file/1795947499419_幸福五小只.mp4" title="少女乐队的呐喊" frameborder="0" allowfullscreen></iframe>
