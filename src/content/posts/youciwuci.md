@@ -8,4 +8,4 @@ category: 喵喵喵
 draft: false
 ---
 
-<iframe width="100%" height="auto" src="https://imghub.keleiya.cc.cd/file/1795947499419_幸福五小只.mp4" title="少女乐队的呐喊" frameborder="0" allowfullscreen></iframe>
+<iframe width="100%" height="auto" src="/posts/幸福五小只.mp4" title="少女乐队的呐喊" frameborder="0" allowfullscreen></iframe>
