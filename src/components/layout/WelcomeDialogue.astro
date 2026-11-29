@@ -59,7 +59,7 @@ if (!customElements.get("welcome-dialogue")) customElements.define("welcome-dial
 </script>
 <style>
 welcome-dialogue { position:absolute; bottom:7%; left:50%; transform:translateX(-50%); width:min(86%,76rem); pointer-events:auto; color:white; text-align:left; }
-section { position:relative; padding:1.5rem clamp(1rem,3vw,3rem) .8rem; border:2px solid #111; border-radius:1rem; background:#151820df; box-shadow:0 4px #08090d; }
+section { position:relative; padding:1.5rem clamp(1rem,3vw,3rem) .8rem; border:2px solid #111; border-radius:1rem; background:rgb(21 24 32 / 25%); box-shadow:0 4px #08090d; }
 b,.controls { position:absolute; top:0; transform:translateY(-60%); }
 b,button { background:#1c2028; color:white; border:1px solid #090a0d; border-radius:2rem; padding:.18rem .7rem; }
 .controls { right:1rem; display:flex; gap:.25rem; }
@@ -70,7 +70,7 @@ p { font:bold clamp(1rem,2vw,1.65rem)/1.5 var(--font-lxgw-wenkai),serif; }
 @media(max-height:550px){welcome-dialogue{bottom:2%}section{padding-top:.7rem}.body button{margin-top:0}}
 @media(min-width:761px) and (min-height:551px){
   welcome-dialogue {width:min(68vw,1400px);bottom:8%;}
-  section {padding:clamp(2rem,5vh,4rem) 4% 1rem;background:#12151ac9;}
+  section {padding:clamp(2rem,5vh,4rem) 4% 1rem;}
   .body {min-height:clamp(5rem,12vh,9rem);display:flex;flex-direction:column;justify-content:space-between;}
   .body[hidden] {display:none;}
   b {left:3.5%;font:bold 1.35rem/1.4 var(--font-lxgw-wenkai),serif;border:2px solid black;border-radius:.65rem;padding:.15rem 1.2rem;}

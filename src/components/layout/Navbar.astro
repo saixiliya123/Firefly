@@ -255,7 +255,26 @@ document.addEventListener("click", (event) => {
         : "/en" + target.pathname;
     location.assign(target.href);
 });
+function updateCurrentNav() {
+    const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+    const home = base + "/";
+    let path = location.pathname.replace(/\/?$/, "/");
+    if (path.startsWith(home + "posts/")) path = home + "archive/";
+    if (/^\d+\/$/.test(path.slice(home.length))) path = home;
+    for (const group of document.querySelectorAll("#navbar [data-dropdown]")) {
+        const current = Array.from(group.querySelectorAll<HTMLAnchorElement>("a[href]")).some(link => {
+            if (link.origin !== location.origin) return false;
+            const target = link.pathname.replace(/\/?$/, "/");
+            return target === home ? path === home : path.startsWith(target);
+        });
+        group.toggleAttribute("data-current-section", current);
+    }
+}
+updateCurrentNav();
+document.addEventListener("swup:page:view", updateCurrentNav);
+window.addEventListener("pageshow", updateCurrentNav);
 function loadButtonScript() {
+    updateCurrentNav();
     let settingBtn = document.getElementById("display-settings-switch");
     if (settingBtn) {
         settingBtn.onclick = function () {
@@ -483,7 +502,7 @@ if (document.readyState === 'loading') {
 :global(body.is-home) .nav-groups > a {padding:0 .9rem;}
 :global(body.is-home) .nav-groups > div:nth-child(2) {justify-self:center;}
 :global(body.is-home) .nav-groups :global(.btn-plain) {color:#292929;font-family:inherit;}
-:global(body.is-home) .nav-groups :global(.dropdown-container:first-child > a) {background:#080809;color:white;border-radius:999px;}
+.nav-groups :global(.dropdown-container[data-current-section] > .btn-plain) {background:rgb(40 42 46 / 72%);color:white;border-radius:999px;}
 @media(min-width:1250px){:global(body.is-home) .nav-groups {grid-template-columns:1fr auto 1fr;}
 :global(body.is-home) .nav-groups > a {justify-self:start;}}
 </style>
