@@ -2,7 +2,7 @@
 title: 自我介绍与求职
 published: 2026-11-29
 description: 这是用于我个人的介绍和求职
-image: ./images/cover1.jpg
+image: ./images/cover1.png
 tags: [介绍, 求职]
 category: 介绍求职
 draft: false

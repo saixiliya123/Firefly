@@ -1,3 +1,4 @@
+import { globSync } from "node:fs";
 import { defineCollection } from "astro:content";
 import type { CollectionConfig } from "astro/content/config";
 import { glob } from "astro/loaders";
@@ -59,8 +60,19 @@ type ContentCollection<T> = CollectionConfig<
 	ReturnType<typeof glob>
 >;
 
+const postsBase = "./src/content/posts";
+const postPatterns = ["**/*.{md,mdx}"];
+if (process.env.PUBLIC_SITE_LANG === "en") {
+	// A translated sibling supplies the same slug. Other posts use their original.
+	for (const translation of globSync("**/*.en.{md,mdx}", { cwd: postsBase })) {
+		postPatterns.push("!" + translation.replaceAll("\\", "/").replace(/\.en\.(mdx?)$/, ".$1"));
+	}
+} else {
+	postPatterns.push("!**/*.en.{md,mdx}");
+}
+
 const postsCollection: ContentCollection<PostData> = defineCollection({
-	loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/posts" }),
+	loader: glob({ pattern: postPatterns, base: postsBase }),
 	schema: z.object({
 		title: z.string(),
 		published: z.date(),
